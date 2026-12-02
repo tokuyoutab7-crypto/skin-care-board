@@ -21,57 +21,50 @@
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", sans-serif; }
   body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
   header { background: #1e293b; color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
-  header h1 { font-size: 1.1rem; margin: 0; }
+  header h1 { font-size: 1.05rem; margin: 0; }
   .btn-reload { background: #334155; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; }
-  
+
   /* 認証画面 */
   #auth-screen { max-width: 360px; margin: 60px auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center; }
   #auth-screen input { width: 100%; font-size: 1.5rem; text-align: center; padding: 10px; margin: 16px 0; border: 2px solid var(--border); border-radius: 8px; letter-spacing: 4px; }
-  
+
   /* フィルタバー */
   .filters { background: #fff; padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; gap: 8px; overflow-x: auto; }
   .filters select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; background: #f8fafc; }
-  
-  /* カード一覧 */
-  .container { padding: 12px; max-width: 720px; margin: 0 auto; }
-  .card { background: var(--card); border-radius: 10px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-left: 6px solid #94a3b8; position: relative; }
-  .card.prio-高（赤） { border-left-color: var(--high-bd); background: #fffafa; }
-  .card.prio-中（黄） { border-left-color: var(--mid-bd); }
-  .card.prio-低（緑） { border-left-color: var(--low-bd); }
-  
-  .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-  .resident-name { font-size: 1.15rem; font-weight: bold; }
-  .floor-badge { background: #e2e8f0; color: #334155; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
-  
-  .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
-  .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 99px; font-weight: bold; }
+
+  /* 一行一覧リスト（横スクロール対応） */
+  .container { padding: 10px; max-width: 1200px; margin: 0 auto; }
+  .list-scroll { overflow-x: auto; background: var(--card); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid var(--border); }
+  .list-table { width: 100%; border-collapse: collapse; min-width: 920px; font-size: 0.85rem; }
+  .list-table th { background: #e2e8f0; color: #334155; font-weight: bold; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; position: sticky; top: 0; }
+  .list-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; max-width: 240px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+  .list-table tr.prio-高（赤） { background: #fff1f2; border-left: 5px solid var(--high-bd); }
+  .list-table tr.prio-中（黄） { background: #fefce8; border-left: 5px solid var(--mid-bd); }
+  .list-table tr.prio-低（緑） { background: #f0fdf4; border-left: 5px solid var(--low-bd); }
+
+  .badge { display: inline-block; font-size: 0.72rem; padding: 2px 7px; border-radius: 99px; font-weight: bold; }
   .badge-prio-高（赤） { background: var(--high-bg); color: var(--high-tx); }
   .badge-prio-中（黄） { background: var(--mid-bg); color: var(--mid-tx); }
   .badge-prio-低（緑） { background: var(--low-bg); color: var(--low-tx); }
-  .badge-role { background: #dbeafe; color: #1e40af; }
-  .badge-timing { background: #f3e8ff; color: #6b21a8; }
-  
-  .info-row { font-size: 0.9rem; margin: 4px 0; line-height: 1.4; }
-  .info-label { font-weight: bold; color: #475569; display: inline-block; min-width: 75px; }
-  .pos-alert { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; padding: 6px 10px; border-radius: 6px; font-size: 0.85rem; margin-top: 8px; font-weight: bold; }
-  .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0; font-size: 0.75rem; color: #64748b; }
-  .btn-edit { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
-  
+  .pos-yes { color: #9a3412; background: #ffedd5; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; }
+  .pos-no { color: #64748b; font-size: 0.75rem; }
+  .btn-edit { background: #ffffff; border: 1px solid #94a3b8; color: #1e293b; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
+
   /* フローティング新規ボタン */
   .fab { position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff; border: none; border-radius: 99px; padding: 14px 22px; font-size: 1rem; font-weight: bold; box-shadow: 0 4px 12px rgba(37,99,235,0.4); z-index: 90; cursor: pointer; }
-  
+
   /* モーダルフォーム */
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; overflow-y: auto; padding: 12px; }
   .modal-content { background: #fff; max-width: 600px; margin: 0 auto; border-radius: 12px; padding: 18px; }
   .form-group { margin-bottom: 14px; }
   .form-group label { display: block; font-weight: bold; font-size: 0.85rem; margin-bottom: 5px; color: #334155; }
   .form-control { width: 100%; padding: 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
-  
+
   /* チップ選択ボタン */
   .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { padding: 6px 11px; border: 1px solid var(--border); border-radius: 99px; font-size: 0.85rem; background: #f8fafc; cursor: pointer; user-select: none; }
   .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: bold; }
-  
+
   /* ラジオボタン風選択 */
   .radio-group { display: flex; gap: 6px; flex-wrap: wrap; }
   .radio-btn { flex: 1; min-width: 90px; text-align: center; padding: 8px 6px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; background: #f8fafc; cursor: pointer; user-select: none; }
@@ -79,7 +72,7 @@
   .radio-btn.active[data-val="高（赤）"] { background: #dc2626; border-color: #dc2626; }
   .radio-btn.active[data-val="中（黄）"] { background: #ca8a04; border-color: #ca8a04; }
   .radio-btn.active[data-val="低（緑）"] { background: #16a34a; border-color: #16a34a; }
-  
+
   .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
   .btn-submit { flex: 2; background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
   .btn-cancel { flex: 1; background: #e2e8f0; color: #334155; border: none; padding: 12px; border-radius: 8px; font-size: 0.95rem; cursor: pointer; }
@@ -130,7 +123,26 @@
 
   <div class="container">
     <div id="loading">読み込み中...</div>
-    <div id="card-list"></div>
+    <div class="list-scroll" id="list-wrapper">
+      <table class="list-table">
+        <thead>
+          <tr>
+            <th>優先度</th>
+            <th>フロア</th>
+            <th>入居者名</th>
+            <th>部位</th>
+            <th>症状・状態</th>
+            <th>処置内容</th>
+            <th>タイミング</th>
+            <th>担当</th>
+            <th>マット</th>
+            <th>ポジショニング</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
   </div>
 
   <button class="fab" onclick="openModal()">＋ 新規登録</button>
@@ -297,7 +309,7 @@ function login() {
 
 async function loadData() {
   document.getElementById('loading').classList.remove('hidden');
-  document.getElementById('card-list').innerHTML = '';
+  document.getElementById('table-body').innerHTML = '';
   try {
     const res = await fetch(`${GAS_URL}?pass=${encodeURIComponent(savedPass)}`);
     const json = await res.json();
@@ -334,43 +346,40 @@ function renderList() {
   const prioOrder = { '高（赤）': 1, '中（黄）': 2, '低（緑）': 3 };
   filtered.sort((a, b) => (prioOrder[a.priority] || 9) - (prioOrder[b.priority] || 9));
 
-  const container = document.getElementById('card-list');
+  const tbody = document.getElementById('table-body');
   if (filtered.length === 0) {
-    container.innerHTML = '<p style="text-align:center;color:#64748b;padding:30px;">該当する処置対象者はいません</p>';
+    tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#64748b;padding:24px;">該当する処置対象者はいません</td></tr>';
     return;
   }
 
-  container.innerHTML = filtered.map(item => `
-    <div class="card prio-${item.priority}">
-      <div class="card-header">
-        <div>
-          <span class="floor-badge">${item.floor}</span>
-          <span class="resident-name">${escapeHtml(item.name)} 様</span>
-        </div>
-        <span class="badge badge-prio-${item.priority}">${item.priority}</span>
-      </div>
-      <div class="badges">
-        <span class="badge badge-role">${item.role}</span>
-        <span class="badge badge-timing">⏰ ${escapeHtml(item.timing)}</span>
-      </div>
-      <div class="info-row"><span class="info-label">部位・症状:</span><strong>${escapeHtml(item.parts)}</strong>（${escapeHtml(item.symptom)}）</div>
-      <div class="info-row"><span class="info-label">処置内容:</span>${escapeHtml(item.treatment).replace(/\n/g, '<br>')}</div>
-      <div class="info-row"><span class="info-label">マット:</span>${escapeHtml(item.mattress)}</div>
-      ${item.posFlag.startsWith('あり') || item.posMemo ? `
-        <div class="pos-alert">🛏️ ポジショニング: ${escapeHtml(item.posFlag)} ${item.posMemo ? '／ ' + escapeHtml(item.posMemo) : ''}</div>
-      ` : ''}
-      <div class="card-footer">
-        <span>更新: ${item.updatedAt} (${escapeHtml(item.updater)})</span>
-        <button class="btn-edit" onclick='openModal(${JSON.stringify(item)})'>編集・治癒</button>
-      </div>
-    </div>
-  `).join('');
+  tbody.innerHTML = filtered.map(item => {
+    const hasPos = item.posFlag.startsWith('あり') || !!item.posMemo;
+    const posText = hasPos ? `あり${item.posMemo ? '（' + item.posMemo + '）' : ''}` : 'なし';
+    const roleShort = item.role === '共同（医務指示・現場実施）' ? '共同' : item.role;
+    const treatmentOneLine = String(item.treatment || '').replace(/\r?\n/g, ' / ');
+
+    return `
+      <tr class="prio-${item.priority}">
+        <td><span class="badge badge-prio-${item.priority}">${item.priority}</span></td>
+        <td>${escapeHtml(item.floor)}</td>
+        <td><strong>${escapeHtml(item.name)}</strong></td>
+        <td title="${escapeHtml(item.parts)}">${escapeHtml(item.parts)}</td>
+        <td title="${escapeHtml(item.symptom)}">${escapeHtml(item.symptom)}</td>
+        <td title="${escapeHtml(treatmentOneLine)}">${escapeHtml(treatmentOneLine)}</td>
+        <td title="${escapeHtml(item.timing)}">${escapeHtml(item.timing)}</td>
+        <td>${escapeHtml(roleShort)}</td>
+        <td>${escapeHtml(item.mattress)}</td>
+        <td title="${escapeHtml(posText)}"><span class="${hasPos ? 'pos-yes' : 'pos-no'}">${escapeHtml(posText)}</span></td>
+        <td><button class="btn-edit" onclick='openModal(${JSON.stringify(item)})'>編集・治癒</button></td>
+      </tr>
+    `;
+  }).join('');
 }
 
 function openModal(item = null) {
   document.getElementById('form-modal').style.display = 'block';
   document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  
+
   if (!item) {
     document.getElementById('modal-title').innerText = '新規処置登録';
     document.getElementById('edit-id').value = '';
@@ -389,8 +398,7 @@ function openModal(item = null) {
     document.getElementById('edit-id').value = item.id;
     document.getElementById('f-floor').value = item.floor;
     document.getElementById('f-name').value = item.name;
-    
-    // 部位の復元
+
     const partArr = item.parts.split('、');
     const otherParts = [];
     partArr.forEach(p => {
@@ -400,7 +408,6 @@ function openModal(item = null) {
     });
     document.getElementById('f-parts-other').value = otherParts.join('、');
 
-    // 症状の復元（チップ＋自由記述）
     let mainSymStr = item.symptom;
     let detailSymStr = '';
     const detailMatch = item.symptom.match(/^(.*?)（詳細:\s*(.*?)）$/);
@@ -419,8 +426,7 @@ function openModal(item = null) {
     document.getElementById('f-symptom-other').value = otherSyms.join('、');
 
     document.getElementById('f-treatment').value = item.treatment;
-    
-    // タイミングの復元
+
     item.timing.split('、').forEach(t => {
       const chip = document.querySelector(`#timing-chips .chip[data-val="${t}"]`);
       if (chip) chip.classList.add('active');
