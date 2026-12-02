@@ -177,19 +177,18 @@
     </div>
 
     <div class="form-group">
-      <label>4. 症状・状態 *</label>
-      <select id="f-symptom" class="form-control" onchange="toggleOtherSymptom()">
-        <option value="発赤">発赤</option>
-        <option value="皮ムケ">皮ムケ</option>
-        <option value="表皮剥離">表皮剥離</option>
-        <option value="褥瘡">褥瘡</option>
-        <option value="水疱">水疱</option>
-        <option value="乾燥・掻痒">乾燥・掻痒</option>
-        <option value="湿疹">湿疹</option>
-        <option value="内出血">内出血</option>
-        <option value="その他">その他（自由記述）</option>
-      </select>
-      <input type="text" id="f-symptom-other" class="form-control hidden" style="margin-top:6px;" placeholder="具体的な症状を入力">
+      <label>4. 症状・状態 *（複数選択可＋詳細自由記述）</label>
+      <div class="chip-group" id="symptom-chips">
+        <div class="chip" data-val="発赤">発赤</div>
+        <div class="chip" data-val="皮ムケ">皮ムケ</div>
+        <div class="chip" data-val="表皮剥離">表皮剥離</div>
+        <div class="chip" data-val="褥瘡">褥瘡</div>
+        <div class="chip" data-val="水疱">水疱</div>
+        <div class="chip" data-val="乾燥・掻痒">乾燥・掻痒</div>
+        <div class="chip" data-val="湿疹">湿疹</div>
+        <div class="chip" data-val="内出血">内出血</div>
+      </div>
+      <input type="text" id="f-symptom-other" class="form-control" style="margin-top:6px;" placeholder="具体的な症状・詳細（例：2cm大、浸出液あり）">
     </div>
 
     <div class="form-group">
@@ -368,11 +367,6 @@ function renderList() {
   `).join('');
 }
 
-function toggleOtherSymptom() {
-  const val = document.getElementById('f-symptom').value;
-  document.getElementById('f-symptom-other').classList.toggle('hidden', val !== 'その他');
-}
-
 function openModal(item = null) {
   document.getElementById('form-modal').style.display = 'block';
   document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
@@ -382,7 +376,6 @@ function openModal(item = null) {
     document.getElementById('edit-id').value = '';
     document.getElementById('f-name').value = '';
     document.getElementById('f-parts-other').value = '';
-    document.getElementById('f-symptom').value = '発赤';
     document.getElementById('f-symptom-other').value = '';
     document.getElementById('f-treatment').value = '';
     document.getElementById('f-mattress').value = '標準マットレス';
@@ -397,6 +390,7 @@ function openModal(item = null) {
     document.getElementById('f-floor').value = item.floor;
     document.getElementById('f-name').value = item.name;
     
+    // 部位の復元
     const partArr = item.parts.split('、');
     const otherParts = [];
     partArr.forEach(p => {
@@ -406,18 +400,27 @@ function openModal(item = null) {
     });
     document.getElementById('f-parts-other').value = otherParts.join('、');
 
-    const symSelect = document.getElementById('f-symptom');
-    const exists = Array.from(symSelect.options).some(o => o.value === item.symptom);
-    if (exists) {
-      symSelect.value = item.symptom;
-      document.getElementById('f-symptom-other').value = '';
-    } else {
-      symSelect.value = 'その他';
-      document.getElementById('f-symptom-other').value = item.symptom;
+    // 症状の復元（チップ＋自由記述）
+    let mainSymStr = item.symptom;
+    let detailSymStr = '';
+    const detailMatch = item.symptom.match(/^(.*?)（詳細:\s*(.*?)）$/);
+    if (detailMatch) {
+      mainSymStr = detailMatch[1];
+      detailSymStr = detailMatch[2];
     }
+    const symArr = mainSymStr.split('、');
+    const otherSyms = [];
+    symArr.forEach(s => {
+      const chip = document.querySelector(`#symptom-chips .chip[data-val="${s}"]`);
+      if (chip) chip.classList.add('active');
+      else if (s) otherSyms.push(s);
+    });
+    if (detailSymStr) otherSyms.push(detailSymStr);
+    document.getElementById('f-symptom-other').value = otherSyms.join('、');
 
     document.getElementById('f-treatment').value = item.treatment;
     
+    // タイミングの復元
     item.timing.split('、').forEach(t => {
       const chip = document.querySelector(`#timing-chips .chip[data-val="${t}"]`);
       if (chip) chip.classList.add('active');
@@ -430,7 +433,6 @@ function openModal(item = null) {
     document.getElementById('f-pos-memo').value = item.posMemo;
     setRadio('status-group', item.status);
   }
-  toggleOtherSymptom();
 }
 
 function closeModal() {
@@ -454,16 +456,22 @@ async function saveData() {
   const otherPart = document.getElementById('f-parts-other').value.trim();
   if (otherPart) selectedParts.push(otherPart);
 
-  let symptom = document.getElementById('f-symptom').value;
-  if (symptom === 'その他') {
-    symptom = document.getElementById('f-symptom-other').value.trim() || 'その他';
+  const selectedSyms = Array.from(document.querySelectorAll('#symptom-chips .chip.active')).map(c => c.dataset.val);
+  const otherSym = document.getElementById('f-symptom-other').value.trim();
+  let symptomText = '';
+  if (selectedSyms.length > 0 && otherSym) {
+    symptomText = `${selectedSyms.join('、')}（詳細: ${otherSym}）`;
+  } else if (selectedSyms.length > 0) {
+    symptomText = selectedSyms.join('、');
+  } else if (otherSym) {
+    symptomText = otherSym;
   }
 
   const treatment = document.getElementById('f-treatment').value.trim();
   const selectedTimings = Array.from(document.querySelectorAll('#timing-chips .chip.active')).map(c => c.dataset.val);
 
-  if (!name || selectedParts.length === 0 || !treatment || selectedTimings.length === 0) {
-    return alert('「入居者名」「部位」「処置内容」「処置タイミング」は必須です');
+  if (!name || selectedParts.length === 0 || !symptomText || !treatment || selectedTimings.length === 0) {
+    return alert('「入居者名」「部位」「症状・状態」「処置内容」「処置タイミング」は必須です');
   }
 
   const payload = {
@@ -472,7 +480,7 @@ async function saveData() {
     floor: document.getElementById('f-floor').value,
     name: name,
     parts: selectedParts.join('、'),
-    symptom: symptom,
+    symptom: symptomText,
     treatment: treatment,
     timing: selectedTimings.join('、'),
     role: getRadio('role-group'),
